@@ -38,7 +38,6 @@ brew install gawk               # GNU awk utility
 brew install gh                 # GitHub command-line tool
 brew install git                # Distributed revision control system
 brew install git-flow           # Extensions to follow Vincent Driessen's branching model
-brew install glide              # Simplified Go project management, dependency management, and vendoring
 brew install gnu-sed            # GNU implementation of the famous stream editor
 brew install gnu-tar            # GNU version of the tar archiving utility
 brew install gnupg              # GNU Pretty Good Privacy (PGP) package
@@ -59,8 +58,6 @@ brew install k9s                # Kubernetes CLI To Manage Your Clusters In Styl
 brew install kind               # Run local Kubernetes cluster in Docker
 brew install kops               # Production Grade K8s Installation, Upgrades, and Management
 brew install krew               # Package manager for kubectl plugins
-brew install krr                # Kubernetes Resource Recommender by Robusta
-brew install ksd                # Tool to visualize kubernetes secrets in plain text
 brew install kubecolor          # Colorize your kubectl output
 brew install kubectl            # Kubernetes command-line interface
 brew install kubectx            # Tool that can switch between kubectl contexts easily and create aliases
@@ -76,12 +73,9 @@ brew install midnight-commander # Terminal-based visual file manager
 brew install mtr                # 'traceroute' and 'ping' in a single tool
 brew install mysql-client       # Open source relational database management system
 brew install ncdu               # NCurses Disk Usage
-brew install neofetch           # Fast, highly customisable system info script
 brew install nmap               # Port scanning utility for large networks
 brew install ollama             # Create, run, and share large language models (LLMs)
 brew install p7zip              # 7-Zip (high compression file archiver) implementation
-brew install packer             # Tool for creating identical machine images for multiple platforms
-brew install pidof              # Display the PID number for a given process name
 brew install ponysay            # Cowsay but with ponies
 brew install popeye             # Kubernetes cluster resource sanitizer
 brew install powerline-go       # Beautiful and useful low-latency prompt for your shell
@@ -98,7 +92,6 @@ brew install skopeo             # Work with remote images registries
 brew install socat              # SOcket CAT: netcat on steroids
 brew install stern              # Tail multiple Kubernetes pods & their containers
 brew install telnet             # User interface to the TELNET protocol
-brew install terraform          # Tool to build, change, and version infrastructure
 brew install terraform-ls       # Terraform Language Server
 brew install tflint             # Linter for Terraform files
 brew install thanos             # Highly available Prometheus setup with long term storage capabilities
@@ -106,7 +99,6 @@ brew install tig                # Text interface for Git repositories
 brew install tmux               # Terminal multiplexer
 brew install tree               # Display directories as trees (with optional color/HTML output)
 brew install unbound            # Validating, recursive, caching DNS resolver
-brew install vault              # Secures, stores, and tightly controls access to secrets
 brew install velero             # Disaster recovery for Kubernetes resources and persistent volumes
 brew install virtualenv         # Tool for creating isolated virtual python environments
 brew install watch              # Executes a program periodically, showing output fullscreen
