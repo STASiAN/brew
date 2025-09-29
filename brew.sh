@@ -123,7 +123,6 @@ brew install --cask docker-desktop          # App to build and share containeris
 brew install --cask font-hack-nerd-font     # Developer targeted fonts with a high number of glyphs
 brew install --cask font-meslo-lg-nerd-font # Developer targeted fonts with a high number of glyphs
 brew install --cask google-chrome           # Web browser
-brew install --cask macfuse                 # File system integration
 brew install --cask ollama-app              # Get up and running with large language models locally
 brew install --cask pgadmin4                # Administration and development platform for PostgreSQL
 brew install --cask slack                   # Team communication and collaboration software
