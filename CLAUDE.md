@@ -10,10 +10,12 @@ Personal macOS bootstrap, served by GitHub Pages at **https://stasian.github.io/
   Shows an interactive section menu read from `/dev/tty` (works when piped);
   `BREW_SECTIONS` / `BREW_NO_UPDATE` env vars override. Idempotent — skips
   anything already installed.
-- **`index.html`** — HTML/shell **polyglot**. Lines 1–4 are a shell bootstrap inside
-  an HTML comment (`<!-- … -->`) that `exec`s `brew.sh`; everything after is the
-  catalog page (sections, package cards with links, install guide, dark/light
-  theme toggle — dark is default). **Never remove or reorder those first 4 lines.**
+- **`index.html`** — shell/HTML **polyglot**, shell-first: a plain `sh` bootstrap
+  that `exec`s `brew.sh`. One `#` comment line hides `<style>/<meta refresh>/<script>`
+  tags that instantly redirect browsers to `catalog.html`. Shell sees only comments —
+  zero stderr noise. **Keep the redirect comment line intact.**
+- **`catalog.html`** — the catalog page: sections, package cards with links,
+  install guide, dark/light theme toggle (dark is default).
 
 ## Updating the package lists
 
@@ -25,9 +27,9 @@ Personal macOS bootstrap, served by GitHub Pages at **https://stasian.github.io/
    mas list                          # App Store apps
    ```
 2. Edit the matching section in **both** `brew.sh` (`SEC_FORMULAE` / `SEC_CASKS` /
-   `MAS_APPS`) and `index.html` (the `.pkg` card in the same section, with a
+   `MAS_APPS`) and `catalog.html` (the `.pkg` card in the same section, with a
    description from `brew desc <formula>` / `brew desc --cask <cask>`).
-3. Keep the numbers in sync in `index.html`: the hero `.stats` chips and each
+3. Keep the numbers in sync in `catalog.html`: the hero `.stats` chips and each
    section's `<span class="cnt">N pkgs</span>`.
 4. Package links: core formulae → `https://formulae.brew.sh/formula/<name>`,
    casks → `https://formulae.brew.sh/cask/<name>`, tap packages → the tap's
@@ -37,7 +39,7 @@ Personal macOS bootstrap, served by GitHub Pages at **https://stasian.github.io/
 
 ```bash
 bash -n brew.sh && shellcheck -S warning brew.sh
-# polyglot: must print the bootstrap lines then POLYGLOT-OK, never HTML errors
+# polyglot: must print the banner then POLYGLOT-OK with NO stderr noise
 sed 's|^exec /bin/bash.*|exec /bin/echo POLYGLOT-OK|' index.html | sh
 # safe end-to-end run (everything already installed → skips only)
 BREW_SECTIONS=6 BREW_NO_UPDATE=1 bash brew.sh
@@ -50,5 +52,6 @@ Push to `master` — GitHub Pages deploys it (takes ~1 min):
 ```bash
 git push origin master
 curl -fsSL https://stasian.github.io/brew/brew.sh | head -3   # installer updated?
-curl -fsSL https://stasian.github.io/brew | head -5           # polyglot intact?
+curl -fsSL https://stasian.github.io/brew | head -2           # bootstrap intact?
+curl -fsSL https://stasian.github.io/brew/catalog.html | head -1  # catalog updated?
 ```
