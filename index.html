@@ -1,4 +1,359 @@
-#!/bin/sh
-# 🍺 Bootstrap stub — served at https://stasian.github.io/brew
-# Fetches the real installer and runs it with bash (the script needs bash arrays).
+<!-- 2>/dev/null
+echo "🍺 stasian's macOS bootstrap — fetching installer…"
 exec /bin/bash -c "$(curl -fsSL https://stasian.github.io/brew/brew.sh)"
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🍺 stasian's brew — macOS bootstrap</title>
+<meta name="description" content="One-command macOS setup: Homebrew taps, formulae, casks and App Store apps, organized by section.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍺</text></svg>">
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --card:#1c2230; --border:#2d333b;
+  --fg:#e6edf3; --dim:#8b949e; --accent:#f0a850; --accent2:#58a6ff;
+  --code-bg:#010409; --ok:#3fb950;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f6f8fa; --panel:#ffffff; --card:#ffffff; --border:#d0d7de;
+    --fg:#1f2328; --dim:#57606a; --accent:#b26a00; --accent2:#0969da;
+    --code-bg:#1f2328; --ok:#1a7f37;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--fg);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
+  padding-bottom:4rem;
+}
+main{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+header.hero{text-align:center;padding:3.5rem 1rem 2rem}
+.hero h1{font-size:2.3rem;letter-spacing:-.02em}
+.hero p.sub{color:var(--dim);margin-top:.5rem;font-size:1.05rem}
+.stats{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.2rem}
+.stats span{
+  background:var(--panel);border:1px solid var(--border);border-radius:999px;
+  padding:.3rem .85rem;font-size:.85rem;color:var(--dim);
+}
+.stats b{color:var(--fg)}
+.install{
+  background:var(--panel);border:1px solid var(--border);border-radius:12px;
+  padding:1.5rem;margin:2rem auto;
+}
+.install h2{font-size:1.25rem;margin-bottom:.9rem}
+.cmd{
+  display:flex;align-items:center;gap:.75rem;
+  background:var(--code-bg);color:#e6edf3;border-radius:8px;
+  padding:.85rem 1rem;overflow-x:auto;
+}
+.cmd code{font:.9rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
+.cmd .p{color:#7ee787;user-select:none}
+.cmd button{
+  margin-left:auto;flex:none;cursor:pointer;border:1px solid #444c56;border-radius:6px;
+  background:transparent;color:#e6edf3;padding:.3rem .7rem;font-size:.8rem;
+}
+.cmd button:hover{border-color:var(--accent2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem;margin-top:1.1rem}
+.step{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem}
+.step b{display:block;margin-bottom:.25rem}
+.step small{color:var(--dim)}
+.opts{margin-top:1.1rem;font-size:.88rem;color:var(--dim)}
+.opts code{
+  background:var(--card);border:1px solid var(--border);border-radius:5px;
+  padding:.1rem .35rem;font:.82rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--fg);
+}
+.opts li{margin:.3rem 0 .3rem 1.2rem}
+section.cat{margin:2.6rem 0}
+.cat h2{font-size:1.35rem;display:flex;align-items:baseline;gap:.6rem}
+.cat h2 .cnt{font-size:.8rem;color:var(--dim);font-weight:400}
+.cat p.blurb{color:var(--dim);font-size:.92rem;margin:.25rem 0 1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:.7rem}
+.pkg{
+  background:var(--card);border:1px solid var(--border);border-radius:9px;
+  padding:.65rem .8rem;display:flex;flex-direction:column;gap:.15rem;
+}
+.pkg:hover{border-color:var(--accent)}
+.pkg .n{font:600 .9rem ui-monospace,SFMono-Regular,Menlo,monospace;display:flex;gap:.4rem;align-items:center}
+.pkg .n em{margin-left:auto;font-style:normal;font-size:.72rem;opacity:.75}
+.pkg small{color:var(--dim);font-size:.8rem;line-height:1.4}
+footer{text-align:center;color:var(--dim);font-size:.85rem;margin-top:3.5rem}
+footer a{color:var(--accent2);text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <h1>🍺 stasian&rsquo;s macOS bootstrap</h1>
+  <p class="sub">One command. A menu. A fully-tooled Mac — Homebrew taps, formulae, casks &amp; App Store apps.</p>
+  <div class="stats">
+    <span>🔗 <b>4</b> taps</span>
+    <span>🍶 <b>118</b> formulae</span>
+    <span>🛢️ <b>24</b> casks</span>
+    <span>🏬 <b>19</b> App Store apps</span>
+    <span>🗂️ <b>10</b> sections</span>
+  </div>
+</header>
+
+<div class="install">
+  <h2>🚀 Install</h2>
+  <div class="cmd">
+    <code><span class="p">$</span> curl -fsSL https://stasian.github.io/brew | sh</code>
+    <button onclick="navigator.clipboard.writeText('curl -fsSL https://stasian.github.io/brew | sh').then(()=>{this.textContent='✓ copied';setTimeout(()=>this.textContent='📋 copy',1500)})">📋 copy</button>
+  </div>
+  <div class="steps">
+    <div class="step"><b>1️⃣ Run the one-liner</b><small>Installs Homebrew itself if it&rsquo;s missing (Apple&nbsp;Silicon &amp; Intel).</small></div>
+    <div class="step"><b>2️⃣ Pick sections from the menu</b><small>Choose numbers like <code>1 3 5</code>, or press Enter / <code>a</code> for everything.</small></div>
+    <div class="step"><b>3️⃣ Done 🎉</b><small>Idempotent — re-run any time, it only installs what&rsquo;s missing, then runs <code>brew cleanup</code>.</small></div>
+  </div>
+  <ul class="opts">
+    <li><code>BREW_SECTIONS="1 3 5"</code> — preselect sections, skip the menu (use <code>all</code> for everything)</li>
+    <li><code>BREW_NO_UPDATE=1</code> — skip <code>brew update</code> for a faster run</li>
+    <li>No TTY (CI / headless)? It installs everything, no questions asked 🤖</li>
+    <li>🏬 App Store section needs you signed in to the App Store (uses <code>mas</code>)</li>
+  </ul>
+</div>
+
+<section class="cat">
+  <h2>🧰 Core CLI <span class="cnt">31 pkgs</span></h2>
+  <p class="blurb">GNU userland, shell quality-of-life, terminal tools &amp; nerd fonts.</p>
+  <div class="grid">
+    <div class="pkg"><span class="n">bash</span><small>Bourne-Again SHell, modern version of the classic interpreter</small></div>
+    <div class="pkg"><span class="n">coreutils</span><small>GNU file, shell and text utilities</small></div>
+    <div class="pkg"><span class="n">findutils</span><small>GNU find, xargs and locate</small></div>
+    <div class="pkg"><span class="n">diffutils</span><small>File comparison utilities</small></div>
+    <div class="pkg"><span class="n">gawk</span><small>GNU awk utility</small></div>
+    <div class="pkg"><span class="n">gnu-sed</span><small>GNU stream editor</small></div>
+    <div class="pkg"><span class="n">gnu-tar</span><small>GNU tar archiving utility</small></div>
+    <div class="pkg"><span class="n">gnupg</span><small>GNU Privacy Guard — OpenPGP encryption &amp; signing</small></div>
+    <div class="pkg"><span class="n">curl</span><small>Transfer files over HTTP(S), FTP and more</small></div>
+    <div class="pkg"><span class="n">wget</span><small>Internet file retriever</small></div>
+    <div class="pkg"><span class="n">watch</span><small>Run a program periodically, fullscreen output</small></div>
+    <div class="pkg"><span class="n">expect</span><small>Automate interactive applications</small></div>
+    <div class="pkg"><span class="n">pv</span><small>Monitor data&rsquo;s progress through a pipe</small></div>
+    <div class="pkg"><span class="n">pwgen</span><small>Password generator</small></div>
+    <div class="pkg"><span class="n">tmux</span><small>Terminal multiplexer</small></div>
+    <div class="pkg"><span class="n">fzf</span><small>Command-line fuzzy finder</small></div>
+    <div class="pkg"><span class="n">bat</span><small>cat clone with syntax highlighting &amp; Git integration</small></div>
+    <div class="pkg"><span class="n">lsd</span><small>ls clone with colors and file-type icons</small></div>
+    <div class="pkg"><span class="n">btop</span><small>Gorgeous resource monitor</small></div>
+    <div class="pkg"><span class="n">ncdu</span><small>NCurses disk usage explorer</small></div>
+    <div class="pkg"><span class="n">midnight-commander</span><small>Terminal-based visual file manager</small></div>
+    <div class="pkg"><span class="n">direnv</span><small>Per-directory environment variables</small></div>
+    <div class="pkg"><span class="n">jq</span><small>Command-line JSON processor</small></div>
+    <div class="pkg"><span class="n">yq</span><small>YAML / JSON / XML / CSV processor</small></div>
+    <div class="pkg"><span class="n">mas</span><small>Mac App Store command-line interface</small></div>
+    <div class="pkg"><span class="n">pidof</span><small>Show the PID for a process name</small></div>
+    <div class="pkg"><span class="n">powerline-go</span><small>Beautiful low-latency shell prompt</small></div>
+    <div class="pkg"><span class="n">neofetch</span><small>Fast, customizable system info</small></div>
+    <div class="pkg"><span class="n">font-hack-nerd-font <em>🛢️</em></span><small>Hack font patched with Nerd Font icons</small></div>
+    <div class="pkg"><span class="n">font-meslo-lg-nerd-font <em>🛢️</em></span><small>Meslo LG font patched with Nerd Font icons</small></div>
+    <div class="pkg"><span class="n">rar <em>🛢️</em></span><small>RAR archive manager</small></div>
+  </div>
+</section>
+
+<section class="cat">
+  <h2>🛠️ Dev &amp; Build <span class="cnt">26 pkgs</span></h2>
+  <p class="blurb">Compilers, languages, git tooling, editors &amp; containers.</p>
+  <div class="grid">
+    <div class="pkg"><span class="n">git</span><small>Distributed revision control system</small></div>
+    <div class="pkg"><span class="n">git-flow</span><small>Git extensions for Driessen&rsquo;s branching model</small></div>
+    <div class="pkg"><span class="n">gh</span><small>GitHub command-line tool</small></div>
+    <div class="pkg"><span class="n">glab</span><small>GitLab command-line tool</small></div>
+    <div class="pkg"><span class="n">tig</span><small>Text-mode interface for Git repositories</small></div>
+    <div class="pkg"><span class="n">go</span><small>The Go programming language</small></div>
+    <div class="pkg"><span class="n">rust</span><small>Safe, concurrent, practical language</small></div>
+    <div class="pkg"><span class="n">node</span><small>JavaScript runtime</small></div>
+    <div class="pkg"><span class="n">python@3.12</span><small>Python 3.12 interpreter</small></div>
+    <div class="pkg"><span class="n">uv</span><small>Extremely fast Python package manager in Rust</small></div>
+    <div class="pkg"><span class="n">virtualenv</span><small>Isolated Python environments</small></div>
+    <div class="pkg"><span class="n">cmake</span><small>Cross-platform build system generator</small></div>
+    <div class="pkg"><span class="n">ninja</span><small>Small, fast build system</small></div>
+    <div class="pkg"><span class="n">go-task</span><small>Simple task runner / build tool</small></div>
+    <div class="pkg"><span class="n">delve</span><small>Debugger for Go</small></div>
+    <div class="pkg"><span class="n">pre-commit</span><small>Multi-language pre-commit hook manager</small></div>
+    <div class="pkg"><span class="n">shellcheck</span><small>Static analysis for shell scripts</small></div>
+    <div class="pkg"><span class="n">graphviz</span><small>Graph visualization software</small></div>
+    <div class="pkg"><span class="n">glfw</span><small>Multi-platform OpenGL library</small></div>
+    <div class="pkg"><span class="n">jsonnet</span><small>Configuration language for JSON data</small></div>
+    <div class="pkg"><span class="n">mysql-client</span><small>MySQL client tools</small></div>
+    <div class="pkg"><span class="n">pgloader</span><small>Data loading tool for PostgreSQL</small></div>
+    <div class="pkg"><span class="n">rtk</span><small>Rust Token Killer — token-optimized CLI proxy</small></div>
+    <div class="pkg"><span class="n">visual-studio-code <em>🛢️</em></span><small>Open-source code editor</small></div>
+    <div class="pkg"><span class="n">orbstack <em>🛢️</em></span><small>Fast Docker Desktop replacement</small></div>
+    <div class="pkg"><span class="n">pgadmin4 <em>🛢️</em></span><small>PostgreSQL administration platform</small></div>
+  </div>
+</section>
+
+<section class="cat">
+  <h2>☸️ Kubernetes <span class="cnt">25 pkgs</span></h2>
+  <p class="blurb">Cluster CLIs, GitOps, policy &amp; observability for k8s.</p>
+  <div class="grid">
+    <div class="pkg"><span class="n">helm</span><small>Kubernetes package manager</small></div>
+    <div class="pkg"><span class="n">helmfile</span><small>Declaratively deploy Helm charts</small></div>
+    <div class="pkg"><span class="n">k9s</span><small>Manage your clusters in style, from the terminal</small></div>
+    <div class="pkg"><span class="n">kind</span><small>Local Kubernetes clusters in Docker</small></div>
+    <div class="pkg"><span class="n">kops</span><small>Production-grade k8s installation &amp; upgrades</small></div>
+    <div class="pkg"><span class="n">krew</span><small>Package manager for kubectl plugins</small></div>
+    <div class="pkg"><span class="n">kubecolor</span><small>Colorize kubectl output</small></div>
+    <div class="pkg"><span class="n">kubeconform</span><small>Fast Kubernetes manifest validator</small></div>
+    <div class="pkg"><span class="n">kubectx</span><small>Switch kubectl contexts &amp; namespaces fast</small></div>
+    <div class="pkg"><span class="n">kubespy</span><small>Observe Kubernetes resources in real time</small></div>
+    <div class="pkg"><span class="n">kubie</span><small>Powerful kubectx/kubens alternative</small></div>
+    <div class="pkg"><span class="n">kyverno</span><small>Kubernetes-native policy management</small></div>
+    <div class="pkg"><span class="n">flux</span><small>Scripting language for querying databases (InfluxData)</small></div>
+    <div class="pkg"><span class="n">argo</span><small>Container-native workflows for Kubernetes</small></div>
+    <div class="pkg"><span class="n">argocd</span><small>GitOps continuous delivery for Kubernetes</small></div>
+    <div class="pkg"><span class="n">cilium-cli</span><small>Install &amp; troubleshoot Cilium on clusters</small></div>
+    <div class="pkg"><span class="n">hubble</span><small>eBPF network &amp; security observability</small></div>
+    <div class="pkg"><span class="n">stern</span><small>Tail multiple pods &amp; containers at once</small></div>
+    <div class="pkg"><span class="n">popeye</span><small>Kubernetes cluster resource sanitizer</small></div>
+    <div class="pkg"><span class="n">krr</span><small>Kubernetes resource recommender by Robusta</small></div>
+    <div class="pkg"><span class="n">velero</span><small>Disaster recovery for k8s resources &amp; volumes</small></div>
+    <div class="pkg"><span class="n">clusterawsadm</span><small>Cluster API Provider AWS helpers</small></div>
+    <div class="pkg"><span class="n">ingress2gateway</span><small>Convert Ingress resources to Gateway API</small></div>
+    <div class="pkg"><span class="n">dive</span><small>Explore every layer of a docker image</small></div>
+    <div class="pkg"><span class="n">skopeo</span><small>Work with remote image registries</small></div>
+  </div>
+</section>
+
+<section class="cat">
+  <h2>☁️ Cloud &amp; IaC <span class="cnt">14 pkgs</span></h2>
+  <p class="blurb">Cloud CLIs, Terraform tooling, secrets &amp; the Prometheus stack.</p>
+  <div class="grid">
+    <div class="pkg"><span class="n">awscli</span><small>Official Amazon AWS command-line interface</small></div>
+    <div class="pkg"><span class="n">hcloud</span><small>Hetzner Cloud CLI</small></div>
+    <div class="pkg"><span class="n">ansible</span><small>Automate deployment &amp; configuration</small></div>
+    <div class="pkg"><span class="n">terraform-ls</span><small>Terraform language server</small></div>
+    <div class="pkg"><span class="n">tflint</span><small>Linter for Terraform files</small></div>
+    <div class="pkg"><span class="n">checkov</span><small>Catch cloud misconfigurations in IaC at build time</small></div>
+    <div class="pkg"><span class="n">vault</span><small>HashiCorp secrets management &amp; encryption</small></div>
+    <div class="pkg"><span class="n">butane</span><small>Butane configs → Ignition configs</small></div>
+    <div class="pkg"><span class="n">acme.sh</span><small>ACME client for TLS certificates</small></div>
+    <div class="pkg"><span class="n">prometheus</span><small>Monitoring system &amp; time-series database</small></div>
+    <div class="pkg"><span class="n">thanos</span><small>Highly-available Prometheus with long-term storage</small></div>
+    <div class="pkg"><span class="n">logcli</span><small>Run LogQL queries against Loki</small></div>
+    <div class="pkg"><span class="n">qemu</span><small>Generic machine emulator &amp; virtualizer</small></div>
+    <div class="pkg"><span class="n">gcloud-cli <em>🛢️</em></span><small>Google Cloud CLI</small></div>
+  </div>
+</section>
+
+<section class="cat">
+  <h2>🌐 Network &amp; VPN <span class="cnt">15 pkgs</span></h2>
+  <p class="blurb">Diagnostics, HTTP tools, WireGuard, NetBird &amp; Wireshark.</p>
+  <div class="grid">
+    <div class="pkg"><span class="n">nmap</span><small>Port scanning for large networks</small></div>
+    <div class="pkg"><span class="n">mtr</span><small>traceroute + ping in a single tool</small></div>
+    <div class="pkg"><span class="n">fping</span><small>Scriptable ping for multiple hosts</small></div>
+    <div class="pkg"><span class="n">iperf</span><small>Measure maximum TCP/UDP bandwidth</small></div>
+    <div class="pkg"><span class="n">ipcalc</span><small>Calculate network masks &amp; ranges</small></div>
+    <div class="pkg"><span class="n">socat</span><small>Netcat on steroids</small></div>
+    <div class="pkg"><span class="n">telnet</span><small>Classic TELNET client</small></div>
+    <div class="pkg"><span class="n">httpie</span><small>User-friendly HTTP client</small></div>
+    <div class="pkg"><span class="n">httpstat</span><small>curl timing statistics made simple</small></div>
+    <div class="pkg"><span class="n">rclone</span><small>Rsync for cloud storage</small></div>
+    <div class="pkg"><span class="n">wireguard-tools</span><small>Tools for the WireGuard tunnel</small></div>
+    <div class="pkg"><span class="n">wireguard-go</span><small>Userspace Go implementation of WireGuard</small></div>
+    <div class="pkg"><span class="n">netbird</span><small>Peer-to-peer WireGuard-based VPN mesh</small></div>
+    <div class="pkg"><span class="n">netbird-ui <em>🛢️</em></span><small>NetBird desktop client</small></div>
+    <div class="pkg"><span class="n">wireshark-app <em>🛢️</em></span><small>Network protocol analyzer</small></div>
+  </div>
+</section>
+
+<section class="cat">
+  <h2>🔐 Security &amp; RE <span class="cnt">6 pkgs</span></h2>
+  <p class="blurb">Reverse engineering, password recovery &amp; privacy.</p>
+  <div class="grid">
+    <div class="pkg"><span class="n">hashcat</span><small>World&rsquo;s fastest password recovery utility</small></div>
+    <div class="pkg"><span class="n">radare2</span><small>Reverse engineering framework</small></div>
+    <div class="pkg"><span class="n">binwalk</span><small>Find embedded files &amp; code in binaries</small></div>
+    <div class="pkg"><span class="n">yara</span><small>Malware identification &amp; classification</small></div>
+    <div class="pkg"><span class="n">tetra</span><small>Tetragon CLI — eBPF security observability</small></div>
+    <div class="pkg"><span class="n">tor-browser <em>🛢️</em></span><small>Privacy-focused web browser</small></div>
+  </div>
+</section>
+
+<section class="cat">
+  <h2>🤖 AI tools <span class="cnt">5 pkgs</span></h2>
+  <p class="blurb">Local LLMs and AI assistants for the terminal &amp; desktop.</p>
+  <div class="grid">
+    <div class="pkg"><span class="n">ollama</span><small>Run large language models locally</small></div>
+    <div class="pkg"><span class="n">claude-code <em>🛢️</em></span><small>Terminal-based AI coding assistant</small></div>
+    <div class="pkg"><span class="n">chatgpt <em>🛢️</em></span><small>OpenAI&rsquo;s official desktop app</small></div>
+    <div class="pkg"><span class="n">copilot-cli <em>🛢️</em></span><small>GitHub Copilot in your terminal</small></div>
+    <div class="pkg"><span class="n">ollama-app <em>🛢️</em></span><small>Ollama desktop app</small></div>
+  </div>
+</section>
+
+<section class="cat">
+  <h2>🎬 Media &amp; Fun <span class="cnt">15 pkgs</span></h2>
+  <p class="blurb">Downloads, terminal eye-candy, audio plugins &amp; players.</p>
+  <div class="grid">
+    <div class="pkg"><span class="n">yt-dlp</span><small>Feature-rich audio/video downloader</small></div>
+    <div class="pkg"><span class="n">ffmpegthumbnailer</span><small>Thumbnails for video files</small></div>
+    <div class="pkg"><span class="n">asciinema</span><small>Record &amp; share terminal sessions</small></div>
+    <div class="pkg"><span class="n">minidlna</span><small>DLNA/UPnP-AV media server</small></div>
+    <div class="pkg"><span class="n">qrencode</span><small>QR code generation</small></div>
+    <div class="pkg"><span class="n">jp2a</span><small>JPG → ASCII art converter</small></div>
+    <div class="pkg"><span class="n">cowsay</span><small>Talking ASCII cow 🐮</small></div>
+    <div class="pkg"><span class="n">ponysay</span><small>Cowsay, but with ponies 🦄</small></div>
+    <div class="pkg"><span class="n">lolcat</span><small>Rainbows and unicorns in your console 🌈</small></div>
+    <div class="pkg"><span class="n">sl</span><small>Steam locomotive for when you typo ls 🚂</small></div>
+    <div class="pkg"><span class="n">vlc <em>🛢️</em></span><small>Multimedia player</small></div>
+    <div class="pkg"><span class="n">transmission <em>🛢️</em></span><small>Open-source BitTorrent client</small></div>
+    <div class="pkg"><span class="n">background-music <em>🛢️</em></span><small>Per-app volume &amp; audio routing</small></div>
+    <div class="pkg"><span class="n">plugdata <em>🛢️</em></span><small>Plugin wrapper for PureData</small></div>
+    <div class="pkg"><span class="n">pluginval <em>🛢️</em></span><small>Audio plugin validator &amp; tester</small></div>
+  </div>
+</section>
+
+<section class="cat">
+  <h2>💬 Desktop apps <span class="cnt">5 pkgs</span></h2>
+  <p class="blurb">Browser, messengers &amp; conferencing.</p>
+  <div class="grid">
+    <div class="pkg"><span class="n">google-chrome <em>🛢️</em></span><small>Web browser</small></div>
+    <div class="pkg"><span class="n">slack <em>🛢️</em></span><small>Team communication &amp; collaboration</small></div>
+    <div class="pkg"><span class="n">telegram <em>🛢️</em></span><small>Fast, secure messaging</small></div>
+    <div class="pkg"><span class="n">mattermost <em>🛢️</em></span><small>Self-hosted Slack alternative</small></div>
+    <div class="pkg"><span class="n">zoom <em>🛢️</em></span><small>Video meetings</small></div>
+  </div>
+</section>
+
+<section class="cat">
+  <h2>🏬 App Store <span class="cnt">19 apps</span></h2>
+  <p class="blurb">Installed via <code>mas</code> — requires App Store sign-in.</p>
+  <div class="grid">
+    <div class="pkg"><span class="n">Keynote</span><small>Apple presentations</small></div>
+    <div class="pkg"><span class="n">Pages</span><small>Apple word processor</small></div>
+    <div class="pkg"><span class="n">Numbers</span><small>Apple spreadsheets</small></div>
+    <div class="pkg"><span class="n">Xcode</span><small>Apple developer IDE</small></div>
+    <div class="pkg"><span class="n">iMovie</span><small>Video editor</small></div>
+    <div class="pkg"><span class="n">GarageBand</span><small>Music creation studio</small></div>
+    <div class="pkg"><span class="n">WhatsApp</span><small>Messenger</small></div>
+    <div class="pkg"><span class="n">Kindle</span><small>E-book reader</small></div>
+    <div class="pkg"><span class="n">Amphetamine</span><small>Keep your Mac awake ☕</small></div>
+    <div class="pkg"><span class="n">Blackmagic Disk Speed Test</span><small>Disk benchmark</small></div>
+    <div class="pkg"><span class="n">Display Menu</span><small>Quick resolution switcher</small></div>
+    <div class="pkg"><span class="n">Speedtest</span><small>Ookla internet speed test</small></div>
+    <div class="pkg"><span class="n">AdGuard for Safari</span><small>Ad blocker</small></div>
+    <div class="pkg"><span class="n">WireGuard</span><small>VPN client</small></div>
+    <div class="pkg"><span class="n">Yubico Authenticator</span><small>OTP codes with YubiKey 🔑</small></div>
+    <div class="pkg"><span class="n">Copilot</span><small>Microsoft Copilot AI assistant</small></div>
+    <div class="pkg"><span class="n">Windows App</span><small>Microsoft remote desktop</small></div>
+    <div class="pkg"><span class="n">Happ</span><small>Proxy client manager</small></div>
+    <div class="pkg"><span class="n">V2BOX</span><small>V2Ray proxy client</small></div>
+  </div>
+</section>
+
+<footer>
+  🍺 Generated from a real machine&rsquo;s <code>brew leaves</code> · source on
+  <a href="https://github.com/STASiAN/brew">GitHub</a> ·
+  <a href="https://stasian.github.io/brew/brew.sh">view raw installer</a>
+</footer>
+
+</main>
+</body>
+</html>

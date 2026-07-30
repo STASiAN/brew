@@ -37,7 +37,7 @@ SEC_DESC=(
 )
 SEC_FORMULAE=(
   "bash coreutils findutils diffutils gawk gnu-sed gnu-tar gnupg curl wget watch expect pv pwgen tmux fzf bat lsd btop ncdu midnight-commander direnv jq yq mas pidof powerline-go neofetch"
-  "git git-flow gh glab tig go rust node node@22 python@3.12 uv virtualenv cmake ninja go-task delve pre-commit shellcheck graphviz glfw jsonnet mysql-client pgloader rtk"
+  "git git-flow gh glab tig go rust node python@3.12 uv virtualenv cmake ninja go-task delve pre-commit shellcheck graphviz glfw jsonnet mysql-client pgloader rtk"
   "helm helmfile k9s kind kops krew kubecolor kubeconform kubectx kubespy kubie kyverno flux argo argocd cilium-cli hubble stern popeye robusta-dev/krr/krr velero clusterawsadm ingress2gateway dive skopeo"
   "awscli hcloud ansible terraform-ls tflint checkov hashicorp/tap/vault butane acme.sh prometheus thanos logcli qemu"
   "nmap mtr fping iperf ipcalc socat telnet httpie httpstat rclone wireguard-tools wireguard-go netbirdio/tap/netbird"
