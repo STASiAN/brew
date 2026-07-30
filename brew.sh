@@ -192,7 +192,7 @@ install_casks() {
     esac
   done
   if [ "${#missing[@]}" -gt 0 ]; then
-    info "🛢️  Casks: ${missing[*]}"
+    info "📦  Casks: ${missing[*]}"
     brew install --cask "${missing[@]}" && N_CASKS=$((N_CASKS + ${#missing[@]}))
   else
     ok "All casks already installed"
