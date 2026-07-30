@@ -96,7 +96,7 @@ ensure_brew() {
     elif [ -x /usr/local/bin/brew ]; then
       eval "$(/usr/local/bin/brew shellenv)"
     else
-      info "Homebrew not found — installing…"
+      info "📥 Homebrew not found — installing…"
       NONINTERACTIVE=1 /bin/bash -c \
         "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" || exit 1
       if [ -x /opt/homebrew/bin/brew ]; then BREW=/opt/homebrew/bin/brew; else BREW=/usr/local/bin/brew; fi
@@ -141,7 +141,7 @@ choose_sections() {
         "${BOLD}" "${RST}" "${DIM}" "${RST}"
       read -r selection < /dev/tty
     else
-      warn "No TTY detected — installing everything"
+      warn "🤖 No TTY detected — installing everything"
       selection=all
     fi
   fi
@@ -156,12 +156,12 @@ choose_sections() {
         if [ "$tok" -ge 1 ] && [ "$tok" -le "${#SEC_NAME[@]}" ]; then
           CHOSEN+=("$((tok - 1))")
         else
-          warn "Ignoring out-of-range section: $tok"
+          warn "🚫 Ignoring out-of-range section: $tok"
         fi ;;
-      *) warn "Ignoring invalid selection: $tok" ;;
+      *) warn "🚫 Ignoring invalid selection: $tok" ;;
     esac
   done
-  [ "${#CHOSEN[@]}" -eq 0 ] && { warn "Nothing selected — exiting"; exit 0; }
+  [ "${#CHOSEN[@]}" -eq 0 ] && { warn "🤷 Nothing selected — exiting"; exit 0; }
 }
 
 # ---------------------------------------------------------------------------
@@ -179,7 +179,7 @@ install_formulae() {
     info "🍶 Formulae: ${missing[*]}"
     brew install "${missing[@]}" && N_FORMULAE=$((N_FORMULAE + ${#missing[@]}))
   else
-    ok "All formulae already installed"
+    ok "🍶 All formulae already installed 🎯"
   fi
 }
 
@@ -195,14 +195,14 @@ install_casks() {
     info "📦  Casks: ${missing[*]}"
     brew install --cask "${missing[@]}" && N_CASKS=$((N_CASKS + ${#missing[@]}))
   else
-    ok "All casks already installed"
+    ok "📦 All casks already installed 🎯"
   fi
 }
 
 install_mas() {
   command -v mas >/dev/null 2>&1 || brew install mas
   if ! mas account >/dev/null 2>&1; then
-    warn "mas can't verify App Store sign-in — installs may fail if you're signed out"
+    warn "🔑 mas can't verify App Store sign-in — installs may fail if you're signed out"
   fi
   local installed entry id name
   installed=" $(mas list 2>/dev/null | awk '{print $1}' | tr '\n' ' ') "
@@ -212,7 +212,7 @@ install_mas() {
       *" $id "*) N_SKIPPED=$((N_SKIPPED + 1)) ;;
       *)
         info "🏬 ${name//-/ } ($id)"
-        mas install "$id" && N_MAS=$((N_MAS + 1)) || warn "Failed: ${name//-/ }" ;;
+        mas install "$id" && N_MAS=$((N_MAS + 1)) || warn "❌ Failed: ${name//-/ }" ;;
     esac
   done
 }
@@ -251,9 +251,9 @@ main() {
   brew cleanup --quiet || true
 
   step "🎉 Done in ${SECONDS}s"
-  ok "Installed: ${N_FORMULAE} formulae, ${N_CASKS} casks, ${N_MAS} App Store apps"
-  ok "Skipped (already present): ${N_SKIPPED}"
-  info "${DIM}Re-run any time — it only installs what's missing.${RST}"
+  ok "Installed: 🍶 ${N_FORMULAE} formulae · 📦 ${N_CASKS} casks · 🏬 ${N_MAS} App Store apps"
+  ok "⏭️  Skipped (already present): ${N_SKIPPED}"
+  info "${DIM}♻️  Re-run any time — it only installs what's missing.${RST}"
 }
 
 main "$@"
