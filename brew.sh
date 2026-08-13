@@ -28,11 +28,11 @@ SEC_DESC=(
   "compilers, languages, git tooling, IDE, containers"
   "cluster CLIs, GitOps, observability for k8s"
   "cloud CLIs, Terraform tooling, Vault, Prometheus stack"
-  "diagnostics, HTTP tools, WireGuard, NetBird, Wireshark"
-  "reverse engineering, password recovery, Tor"
-  "local LLMs, Claude Code, ChatGPT, Copilot"
-  "downloads, terminal eye-candy, audio plugins, VLC"
-  "browser, messengers, conferencing"
+  "diagnostics, HTTP tools, WireGuard, NetBird, Wireshark, Little Snitch"
+  "reverse engineering, password recovery, Tor, Flipper Zero"
+  "local LLMs, Claude, ChatGPT"
+  "downloads, terminal eye-candy, DAWs, audio plugins, 3D, VLC"
+  "browser, messengers, conferencing, office, remote desktop"
   "Mac App Store apps via mas"
 )
 SEC_FORMULAE=(
@@ -52,15 +52,21 @@ SEC_CASKS=(
   "visual-studio-code orbstack pgadmin4"
   ""
   "gcloud-cli"
-  "netbird-ui wireshark-app"
-  "tor-browser"
-  "claude-code chatgpt copilot-cli ollama-app"
-  "vlc transmission background-music plugdata pluginval"
-  "google-chrome slack telegram mattermost zoom"
+  "netbird-ui wireshark-app little-snitch"
+  "tor-browser qflipper"
+  "claude-code claude chatgpt ollama-app"
+  "vlc transmission background-music plugdata pluginval blender ableton-live-suite bitwig-studio bambu-studio sony-ps-remote-play steinberg-activation-manager steinberg-library-manager"
+  "google-chrome slack telegram mattermost zoom anydesk libreoffice"
   ""
 )
 
 TAPS="go-task/tap hashicorp/tap netbirdio/tap robusta-dev/krr"
+
+# 📀 Manual downloads — no cask / mas entry, install these DMGs yourself:
+#   Cubase 15            → https://www.steinberg.net/cubase/ (via Steinberg Download Assistant)
+#   UniFi OS Server      → https://ui.com/download/software/unifi-os-server
+#   TASCAM ModelMixer    → https://tascam.com/us/product/model_12/download
+#   Phase Manager (MWM)  → https://www.phasedj.com/configuration
 
 # 🏬 Mac App Store apps — "id:Name"
 MAS_APPS="
