@@ -32,14 +32,14 @@ SEC_DESC=(
   "reverse engineering, password recovery, Tor, Flipper Zero"
   "local LLMs, Claude, ChatGPT"
   "downloads, terminal eye-candy, DAWs, audio plugins, 3D, VLC"
-  "browser, messengers, conferencing, office, remote desktop"
+  "browser, messengers, office, remote desktop"
   "Mac App Store apps via mas"
 )
 SEC_FORMULAE=(
-  "bash coreutils findutils diffutils gawk gnu-sed gnu-tar gnupg curl wget watch expect pv pwgen tmux fzf bat lsd btop ncdu midnight-commander direnv jq yq mas pidof powerline-go neofetch"
+  "bash coreutils findutils diffutils gawk gnu-sed gnu-tar gnupg curl wget watch expect pv pwgen tmux fzf bat lsd btop ncdu midnight-commander direnv jq yq mas pidof powerline-go fastfetch"
   "git git-flow gh glab tig go rust node python@3.12 uv virtualenv cmake ninja go-task delve pre-commit shellcheck graphviz glfw jsonnet mysql-client pgloader rtk"
   "helm helmfile k9s kind kops krew kubecolor kubeconform kubectx kubespy kubie kyverno flux argo argocd cilium-cli hubble stern popeye robusta-dev/krr/krr velero clusterawsadm ingress2gateway dive skopeo"
-  "awscli hcloud ansible terraform-ls tflint checkov hashicorp/tap/vault butane acme.sh prometheus thanos logcli qemu"
+  "awscli hcloud ansible terraform-ls checkov hashicorp/tap/vault butane acme.sh prometheus thanos logcli qemu"
   "nmap mtr fping iperf ipcalc socat telnet httpie httpstat rclone wireguard-tools wireguard-go netbirdio/tap/netbird"
   "hashcat radare2 binwalk yara tetra"
   "ollama"
@@ -51,16 +51,16 @@ SEC_CASKS=(
   "font-hack-nerd-font font-meslo-lg-nerd-font rar"
   "visual-studio-code orbstack pgadmin4"
   ""
-  "gcloud-cli"
+  "gcloud-cli terraform-linters/tap/tflint"
   "netbird-ui wireshark-app little-snitch"
   "tor-browser qflipper"
   "claude-code claude chatgpt ollama-app"
-  "vlc transmission background-music plugdata pluginval blender ableton-live-suite bitwig-studio bambu-studio sony-ps-remote-play steinberg-activation-manager steinberg-library-manager"
-  "google-chrome slack telegram mattermost zoom anydesk libreoffice"
+  "vlc transmission plugdata pluginval blender ableton-live-suite bitwig-studio bambu-studio sony-ps-remote-play steinberg-activation-manager steinberg-library-manager"
+  "google-chrome slack telegram mattermost anydesk libreoffice"
   ""
 )
 
-TAPS="go-task/tap hashicorp/tap netbirdio/tap robusta-dev/krr"
+TAPS="go-task/tap hashicorp/tap netbirdio/tap robusta-dev/krr terraform-linters/tap"
 
 # 📀 Manual downloads — no cask / mas entry, install these DMGs yourself:
 #   Cubase 15            → https://www.steinberg.net/cubase/ (via Steinberg Download Assistant)
@@ -89,7 +89,7 @@ MAS_APPS="
 6504287215:Happ
 "
 
-N_FORMULAE=0; N_CASKS=0; N_MAS=0; N_SKIPPED=0
+N_FORMULAE=0; N_CASKS=0; N_MAS=0; N_SKIPPED=0; N_FAILED=0
 
 # ---------------------------------------------------------------------------
 # 🍺 Homebrew bootstrap
@@ -183,7 +183,20 @@ install_formulae() {
   done
   if [ "${#missing[@]}" -gt 0 ]; then
     info "🍶 Formulae: ${missing[*]}"
-    brew install "${missing[@]}" && N_FORMULAE=$((N_FORMULAE + ${#missing[@]}))
+    if brew install "${missing[@]}"; then
+      N_FORMULAE=$((N_FORMULAE + ${#missing[@]}))
+    else
+      # 🛟 brew aborts the whole batch on a single bad name — retry one by one
+      # so one dead formula can't wipe out an entire section.
+      warn "🛟 Batch install failed — retrying individually"
+      for f in "${missing[@]}"; do
+        if brew install "$f"; then
+          N_FORMULAE=$((N_FORMULAE + 1))
+        else
+          N_FAILED=$((N_FAILED + 1)); warn "❌ Failed: $f"
+        fi
+      done
+    fi
   else
     ok "🍶 All formulae already installed 🎯"
   fi
@@ -193,13 +206,24 @@ install_casks() {
   local missing=() c
   for c in $1; do
     case " $INSTALLED_CASKS " in
-      *" $c "*) N_SKIPPED=$((N_SKIPPED + 1)) ;;
+      *" ${c##*/} "*) N_SKIPPED=$((N_SKIPPED + 1)) ;;
       *) missing+=("$c") ;;
     esac
   done
   if [ "${#missing[@]}" -gt 0 ]; then
     info "📦  Casks: ${missing[*]}"
-    brew install --cask "${missing[@]}" && N_CASKS=$((N_CASKS + ${#missing[@]}))
+    if brew install --cask "${missing[@]}"; then
+      N_CASKS=$((N_CASKS + ${#missing[@]}))
+    else
+      warn "🛟 Batch install failed — retrying individually"
+      for c in "${missing[@]}"; do
+        if brew install --cask "$c"; then
+          N_CASKS=$((N_CASKS + 1))
+        else
+          N_FAILED=$((N_FAILED + 1)); warn "❌ Failed: $c"
+        fi
+      done
+    fi
   else
     ok "📦 All casks already installed 🎯"
   fi
@@ -218,7 +242,11 @@ install_mas() {
       *" $id "*) N_SKIPPED=$((N_SKIPPED + 1)) ;;
       *)
         info "🏬 ${name//-/ } ($id)"
-        mas install "$id" && N_MAS=$((N_MAS + 1)) || warn "❌ Failed: ${name//-/ }" ;;
+        if mas install "$id"; then
+          N_MAS=$((N_MAS + 1))
+        else
+          N_FAILED=$((N_FAILED + 1)); warn "❌ Failed: ${name//-/ }"
+        fi ;;
     esac
   done
 }
@@ -242,6 +270,23 @@ main() {
   local tap
   for tap in $TAPS; do brew tap "$tap"; done
 
+  # 🤝 Homebrew 6+ refuses to load formulae/casks from untrusted third-party taps.
+  # Whole-tap trust covers current *and* future packages from our own curated taps.
+  if brew help trust >/dev/null 2>&1; then
+    local trusted
+    trusted="$(brew trust --json v1 2>/dev/null)"
+    for tap in $TAPS; do
+      case "$trusted" in
+        *"\"$tap\""*) ;;
+        *) if brew trust --tap "$tap" >/dev/null 2>&1; then
+             ok "🤝 Trusted tap: $tap"
+           else
+             warn "🚫 Could not trust tap: $tap — its packages may be refused"
+           fi ;;
+      esac
+    done
+  fi
+
   INSTALLED_FORMULAE="$(brew list --formula -1 2>/dev/null | tr '\n' ' ')"
   INSTALLED_CASKS="$(brew list --cask -1 2>/dev/null | tr '\n' ' ')"
 
@@ -259,7 +304,10 @@ main() {
   step "🎉 Done in ${SECONDS}s"
   ok "Installed: 🍶 ${N_FORMULAE} formulae · 📦 ${N_CASKS} casks · 🏬 ${N_MAS} App Store apps"
   ok "⏭️  Skipped (already present): ${N_SKIPPED}"
+  [ "${N_FAILED}" -gt 0 ] && warn "❌ Failed: ${N_FAILED} (see the log above)"
   info "${DIM}♻️  Re-run any time — it only installs what's missing.${RST}"
+  [ "${N_FAILED}" -gt 0 ] && return 1
+  return 0
 }
 
 main "$@"
