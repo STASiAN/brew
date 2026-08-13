@@ -70,9 +70,9 @@ TAPS="go-task/tap hashicorp/tap netbirdio/tap robusta-dev/krr terraform-linters/
 
 # 🏬 Mac App Store apps — "id:Name"
 MAS_APPS="
-409183694:Keynote
-409201541:Pages
-409203825:Numbers
+361285480:Keynote
+361309726:Pages
+361304891:Numbers
 497799835:Xcode
 408981434:iMovie
 682658836:GarageBand
