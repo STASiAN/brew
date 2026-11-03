@@ -55,7 +55,7 @@ SEC_CASKS=(
   "netbird-ui wireshark-app little-snitch"
   "tor-browser qflipper"
   "claude-code claude ollama-app"
-  "vlc transmission plugdata pluginval blender ableton-live-suite bitwig-studio bambu-studio sony-ps-remote-play steinberg-activation-manager steinberg-library-manager"
+  "vlc transmission plugdata pluginval blender bitwig-studio bambu-studio sony-ps-remote-play steinberg-activation-manager steinberg-library-manager"
   "google-chrome slack telegram mattermost zoom anydesk libreoffice"
   ""
 )
@@ -67,6 +67,7 @@ TAPS="go-task/tap hashicorp/tap netbirdio/tap robusta-dev/krr terraform-linters/
 #   UniFi OS Server      → https://ui.com/download/software/unifi-os-server
 #   TASCAM ModelMixer    → https://tascam.com/us/product/model_12/download
 #   Phase Manager (MWM)  → https://www.phasedj.com/configuration
+#   DJM-A9 Utility       → https://support.alphatheta.com/en-US/articles/15917276038937?product=15882401503257
 
 # 🏬 Mac App Store apps — "id:Name"
 MAS_APPS="
@@ -74,8 +75,6 @@ MAS_APPS="
 361309726:Pages
 361304891:Numbers
 497799835:Xcode
-408981434:iMovie
-682658836:GarageBand
 310633997:WhatsApp
 302584613:Kindle
 937984704:Amphetamine
