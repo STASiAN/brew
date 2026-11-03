@@ -30,20 +30,20 @@ SEC_DESC=(
   "cloud CLIs, Terraform tooling, Vault, Prometheus stack"
   "diagnostics, HTTP tools, WireGuard, NetBird, Wireshark, Little Snitch"
   "reverse engineering, password recovery, Tor, Flipper Zero"
-  "local LLMs, Claude, ChatGPT"
-  "downloads, terminal eye-candy, DAWs, audio plugins, 3D, VLC"
-  "browser, messengers, office, remote desktop"
+  "local LLMs, Claude"
+  "downloads, image/PDF tools, terminal eye-candy, DAWs, audio plugins, 3D, VLC"
+  "browser, messengers, video calls, office, remote desktop"
   "Mac App Store apps via mas"
 )
 SEC_FORMULAE=(
-  "bash coreutils findutils diffutils gawk gnu-sed gnu-tar gnupg curl wget watch expect pv pwgen tmux fzf bat lsd btop ncdu midnight-commander direnv jq yq mas pidof powerline-go fastfetch"
-  "git git-flow gh glab tig go rust node python@3.12 uv virtualenv cmake ninja go-task delve pre-commit shellcheck graphviz glfw jsonnet mysql-client pgloader rtk"
+  "bash coreutils findutils diffutils gawk gnu-sed gnu-tar gnupg curl wget watch expect pv pwgen tmux fzf bat lsd btop ncdu midnight-commander direnv jq yq mas pidof powerline-go fastfetch mole"
+  "git git-flow gh glab tig go rust node python@3.12 uv virtualenv cmake ninja go-task delve pre-commit shellcheck graphviz glfw jsonnet postgresql@17 mysql-client pgloader yamllint k6 rtk"
   "helm helmfile k9s kind kops krew kubecolor kubeconform kubectx kubespy kubie kyverno flux argo argocd cilium-cli hubble stern popeye robusta-dev/krr/krr velero clusterawsadm ingress2gateway dive skopeo"
-  "awscli hcloud ansible terraform-ls checkov hashicorp/tap/vault butane acme.sh prometheus thanos logcli qemu"
+  "awscli hcloud ansible terraform-ls checkov hashicorp/tap/vault butane acme.sh prometheus thanos logcli qemu upbound/tap/up"
   "nmap mtr fping iperf ipcalc socat telnet httpie httpstat rclone wireguard-tools wireguard-go netbirdio/tap/netbird"
   "hashcat radare2 binwalk yara tetra"
   "ollama"
-  "yt-dlp ffmpegthumbnailer asciinema minidlna qrencode jp2a cowsay ponysay lolcat sl"
+  "yt-dlp ffmpegthumbnailer imagemagick gifsicle poppler asciinema minidlna qrencode jp2a cowsay ponysay lolcat sl"
   ""
   ""
 )
@@ -54,13 +54,13 @@ SEC_CASKS=(
   "gcloud-cli terraform-linters/tap/tflint"
   "netbird-ui wireshark-app little-snitch"
   "tor-browser qflipper"
-  "claude-code claude chatgpt ollama-app"
+  "claude-code claude ollama-app"
   "vlc transmission plugdata pluginval blender ableton-live-suite bitwig-studio bambu-studio sony-ps-remote-play steinberg-activation-manager steinberg-library-manager"
-  "google-chrome slack telegram mattermost anydesk libreoffice"
+  "google-chrome slack telegram mattermost zoom anydesk libreoffice"
   ""
 )
 
-TAPS="go-task/tap hashicorp/tap netbirdio/tap robusta-dev/krr terraform-linters/tap"
+TAPS="go-task/tap hashicorp/tap netbirdio/tap robusta-dev/krr terraform-linters/tap upbound/tap"
 
 # 📀 Manual downloads — no cask / mas entry, install these DMGs yourself:
 #   Cubase 15            → https://www.steinberg.net/cubase/ (via Steinberg Download Assistant)
@@ -82,7 +82,7 @@ MAS_APPS="
 425264550:Blackmagic-Disk-Speed-Test
 549083868:Display-Menu
 1153157709:Speedtest
-1440147259:AdGuard-for-Safari
+1440147259:AdGuard-Mini
 1451685025:WireGuard
 1497506650:Yubico-Authenticator
 1295203466:Windows-App
