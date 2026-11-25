@@ -51,7 +51,7 @@ SEC_CASKS=(
   "font-hack-nerd-font font-meslo-lg-nerd-font rar"
   "visual-studio-code orbstack pgadmin4"
   ""
-  "gcloud-cli terraform-linters/tap/tflint"
+  "gcloud-cli yandex-cloud-cli terraform-linters/tap/tflint"
   "netbird-ui wireshark-app little-snitch"
   "tor-browser qflipper"
   "claude-code claude ollama-app"
