@@ -102,8 +102,16 @@ ensure_brew() {
       eval "$(/usr/local/bin/brew shellenv)"
     else
       info "📥 Homebrew not found — installing…"
-      NONINTERACTIVE=1 /bin/bash -c \
-        "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" || exit 1
+      local installer
+      installer="$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" || exit 1
+      # The installer needs sudo. With NONINTERACTIVE it never prompts and dies with
+      # "Insufficient permissions" on a fresh Mac, so hand it the terminal when there
+      # is one (stdin is the pipe under `curl … | sh`) and let it ask for the password.
+      if (: < /dev/tty) 2>/dev/null; then
+        /bin/bash -c "$installer" < /dev/tty || exit 1
+      else
+        NONINTERACTIVE=1 /bin/bash -c "$installer" || exit 1
+      fi
       if [ -x /opt/homebrew/bin/brew ]; then BREW=/opt/homebrew/bin/brew; else BREW=/usr/local/bin/brew; fi
       eval "$("$BREW" shellenv)"
       grep -q 'brew shellenv' ~/.zprofile 2>/dev/null || \
