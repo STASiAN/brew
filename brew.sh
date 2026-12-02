@@ -102,6 +102,16 @@ ensure_brew() {
       eval "$(/usr/local/bin/brew shellenv)"
     else
       info "📥 Homebrew not found — installing…"
+      # NONINTERACTIVE installs only check `sudo -n`, so cache the password first.
+      # Read it from the terminal: stdin is the curl pipe.
+      if ! sudo -n true 2>/dev/null; then
+        info "🔑 Homebrew needs an administrator password to create /opt/homebrew"
+        if [ ! -r /dev/tty ] || ! sudo -v </dev/tty; then
+          warn "sudo failed — this user must be an administrator"
+          warn "(System Settings → Users & Groups → Allow this user to administer this computer)"
+          exit 1
+        fi
+      fi
       NONINTERACTIVE=1 /bin/bash -c \
         "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" || exit 1
       if [ -x /opt/homebrew/bin/brew ]; then BREW=/opt/homebrew/bin/brew; else BREW=/usr/local/bin/brew; fi
