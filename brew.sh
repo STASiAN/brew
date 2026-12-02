@@ -76,7 +76,6 @@ MAS_APPS="
 361304891:Numbers
 497799835:Xcode
 310633997:WhatsApp
-302584613:Kindle
 937984704:Amphetamine
 425264550:Blackmagic-Disk-Speed-Test
 549083868:Display-Menu
