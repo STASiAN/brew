@@ -41,7 +41,7 @@ SEC_FORMULAE=(
   "helm helmfile k9s kind kops krew kubecolor kubeconform kubectx kubespy kubie kyverno flux argo argocd cilium-cli hubble stern popeye robusta-dev/krr/krr velero clusterawsadm ingress2gateway dive skopeo"
   "awscli hcloud ansible tfenv terraform-ls checkov hashicorp/tap/vault butane acme.sh prometheus thanos logcli qemu upbound/tap/up"
   "nmap mtr fping iperf ipcalc socat telnet httpie httpstat rclone wireguard-tools wireguard-go netbirdio/tap/netbird"
-  "hashcat radare2 binwalk yara tetra ykman"
+  "hashcat radare2 binwalk yara tetra ykman openssh"
   "ollama"
   "yt-dlp ffmpegthumbnailer imagemagick gifsicle poppler asciinema minidlna qrencode jp2a cowsay ponysay lolcat sl"
   ""
