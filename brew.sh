@@ -36,7 +36,7 @@ SEC_DESC=(
   "Mac App Store apps via mas"
 )
 SEC_FORMULAE=(
-  "bash coreutils findutils diffutils gawk gnu-sed gnu-tar gnupg curl wget watch expect pv pwgen tmux fzf bat lsd btop ncdu midnight-commander direnv jq yq mas pidof powerline-go fastfetch mole"
+  "bash coreutils findutils diffutils gawk gnu-sed gnu-tar gnupg curl wget watch expect pv pwgen tmux fzf bat lsd btop ncdu midnight-commander direnv jq yq mas powerline-go fastfetch mole"
   "git git-flow gh glab tig go rust node python@3.15 uv virtualenv cmake ninja go-task delve pre-commit shellcheck graphviz glfw jsonnet postgresql@17 mysql-client pgloader yamllint k6 rtk"
   "helm helmfile k9s kind kops krew kubecolor kubeconform kubectx kubespy kubie kyverno flux argo argocd cilium-cli hubble stern popeye robusta-dev/krr/krr velero clusterawsadm ingress2gateway dive skopeo"
   "awscli hcloud ansible tfenv terraform-ls checkov hashicorp/tap/vault butane acme.sh prometheus thanos logcli qemu upbound/tap/up"
@@ -48,7 +48,7 @@ SEC_FORMULAE=(
   ""
 )
 SEC_CASKS=(
-  "font-hack-nerd-font font-meslo-lg-nerd-font rar"
+  "font-hack-nerd-font font-meslo-lg-nerd-font"
   "visual-studio-code orbstack pgadmin4"
   ""
   "gcloud-cli yandex-cloud-cli terraform-linters/tap/tflint"
